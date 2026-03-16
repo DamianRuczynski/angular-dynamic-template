@@ -1,0 +1,77 @@
+<section class="cars-shell">
+  <header class="cars-header">
+    <div>
+      <p class="eyebrow">{{ user.name }} | {{ user.brand }}</p>
+      <h2>Lista pojazdow {{ brandLabel }}</h2>
+      <p class="description">
+        Strategia Mercedes renderuje karty w siatce, a cala funkcjonalnosc
+        pozostaje wspolna.
+      </p>
+    </div>
+
+    <div class="toolbar">
+      <button type="button" class="ghost" (click)="refreshList()">
+        Odswiez liste
+      </button>
+      <button type="button" class="ghost" (click)="changeSortDirection()">
+        Sortuj po nazwie: {{ sortDirectionLabel }}
+      </button>
+      <button type="button" class="primary" (click)="addNewCar()">
+        Dodaj nowy pojazd
+      </button>
+    </div>
+  </header>
+
+  <div class="meta-row">
+    <span>{{ totalCars }} pojazdow</span>
+    <span>Widok: {{ viewModeLabel }}</span>
+    <span>Sortowanie: {{ sortDirectionLabel }}</span>
+  </div>
+
+  <p class="status-banner">{{ currentStatus() }}</p>
+
+  @if (totalCars > 0) {
+    <div class="cars-grid">
+      @for (car of sortedCars(); track car.id) {
+        <article class="car-card">
+          <div class="card-header">
+            <p class="card-eyebrow">Premium card</p>
+            <h3>{{ car.name }}</h3>
+          </div>
+
+          <dl class="card-specs">
+            <div>
+              <dt>Rocznik</dt>
+              <dd>{{ car.year }}</dd>
+            </div>
+            <div>
+              <dt>Cena</dt>
+              <dd>{{ car.price | currency: 'PLN' : 'symbol' : '1.0-0' }}</dd>
+            </div>
+            <div>
+              <dt>Kraj</dt>
+              <dd>{{ car.countryOfOrigin }}</dd>
+            </div>
+          </dl>
+
+          <div class="card-actions">
+            <button type="button" class="action" (click)="editCar(car.id)">
+              Edit
+            </button>
+            <button type="button" class="action danger" (click)="deleteCar(car.id)">
+              Delete
+            </button>
+          </div>
+        </article>
+      }
+    </div>
+  } @else {
+    <div class="empty-state">
+      <h3>Lista jest pusta</h3>
+      <p>
+        Wszystkie elementy zostaly usuniete. Mozesz dodac nowy pojazd albo
+        odswiezyc mock.
+      </p>
+    </div>
+  }
+</section>

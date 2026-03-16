@@ -1,0 +1,69 @@
+<section class="cars-shell">
+  <header class="cars-header">
+    <div>
+      <p class="eyebrow">{{ user.name }} | {{ user.brand }}</p>
+      <h2>Lista pojazdow {{ brandLabel }}</h2>
+      <p class="description">
+        Strategia Opel renderuje klasyczny widok listy przy wspolnej logice w
+        bazie.
+      </p>
+    </div>
+
+    <div class="toolbar">
+      <button type="button" class="ghost" (click)="refreshList()">
+        Odswiez liste
+      </button>
+      <button type="button" class="ghost" (click)="changeSortDirection()">
+        Sortuj po nazwie: {{ sortDirectionLabel }}
+      </button>
+      <button type="button" class="primary" (click)="addNewCar()">
+        Dodaj nowy pojazd
+      </button>
+    </div>
+  </header>
+
+  <div class="meta-row">
+    <span>{{ totalCars }} pojazdow</span>
+    <span>Widok: {{ viewModeLabel }}</span>
+    <span>Sortowanie: {{ sortDirectionLabel }}</span>
+  </div>
+
+  <p class="status-banner">{{ currentStatus() }}</p>
+
+  @if (totalCars > 0) {
+    <ul class="cars-list cars-list--opel">
+      @for (car of sortedCars(); track car.id) {
+        <li class="list-item">
+          <div class="car-content">
+            <div class="car-title-row">
+              <h3>{{ car.name }}</h3>
+              <span class="pill">{{ car.year }}</span>
+            </div>
+
+            <div class="car-details">
+              <span>Cena: {{ car.price | currency: 'PLN' : 'symbol' : '1.0-0' }}</span>
+              <span>Kraj pochodzenia: {{ car.countryOfOrigin }}</span>
+            </div>
+          </div>
+
+          <div class="car-actions">
+            <button type="button" class="action" (click)="editCar(car.id)">
+              Edit
+            </button>
+            <button type="button" class="action danger" (click)="deleteCar(car.id)">
+              Delete
+            </button>
+          </div>
+        </li>
+      }
+    </ul>
+  } @else {
+    <div class="empty-state">
+      <h3>Lista jest pusta</h3>
+      <p>
+        Wszystkie elementy zostaly usuniete. Mozesz dodac nowy pojazd albo
+        odswiezyc mock.
+      </p>
+    </div>
+  }
+</section>

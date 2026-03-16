@@ -1,0 +1,78 @@
+<section class="cars-shell">
+  <header class="cars-header">
+    <div>
+      <p class="eyebrow">{{ user.name }} | {{ user.brand }}</p>
+      <h2>Lista pojazdow {{ brandLabel }}</h2>
+      <p class="description">
+        Strategia BMW renderuje widok tabelaryczny, a komponent dziedziczy cala
+        logike z bazy.
+      </p>
+    </div>
+
+    <div class="toolbar">
+      <button type="button" class="ghost" (click)="refreshList()">
+        Odswiez liste
+      </button>
+      <button type="button" class="ghost" (click)="changeSortDirection()">
+        Sortuj po nazwie: {{ sortDirectionLabel }}
+      </button>
+      <button type="button" class="primary" (click)="addNewCar()">
+        Dodaj nowy pojazd
+      </button>
+    </div>
+  </header>
+
+  <div class="meta-row">
+    <span>{{ totalCars }} pojazdow</span>
+    <span>Widok: {{ viewModeLabel }}</span>
+    <span>Sortowanie: {{ sortDirectionLabel }}</span>
+  </div>
+
+  <p class="status-banner">{{ currentStatus() }}</p>
+
+  @if (totalCars > 0) {
+    <div class="table-wrap">
+      <table class="cars-table">
+        <thead>
+          <tr>
+            <th>Nazwa</th>
+            <th>Rocznik</th>
+            <th>Cena</th>
+            <th>Kraj pochodzenia</th>
+            <th>Akcje</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (car of sortedCars(); track car.id) {
+            <tr>
+              <td>{{ car.name }}</td>
+              <td>{{ car.year }}</td>
+              <td>{{ car.price | currency: 'PLN' : 'symbol' : '1.0-0' }}</td>
+              <td>{{ car.countryOfOrigin }}</td>
+              <td class="table-actions">
+                <button type="button" class="action" (click)="editCar(car.id)">
+                  Edit
+                </button>
+                <button
+                  type="button"
+                  class="action danger"
+                  (click)="deleteCar(car.id)"
+                >
+                  Delete
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  } @else {
+    <div class="empty-state">
+      <h3>Lista jest pusta</h3>
+      <p>
+        Wszystkie elementy zostaly usuniete. Mozesz dodac nowy pojazd albo
+        odswiezyc mock.
+      </p>
+    </div>
+  }
+</section>

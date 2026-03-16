@@ -1,0 +1,11 @@
+:host {
+  --accent: #7a5a11;
+  --accent-soft: rgba(122, 90, 17, 0.12);
+  --accent-contrast: #fffaf0;
+}
+
+.cars-shell {
+  background:
+    radial-gradient(circle at top right, rgba(250, 204, 21, 0.18), transparent 35%),
+    linear-gradient(145deg, rgba(255, 255, 255, 0.98), rgba(255, 251, 235, 0.96));
+}

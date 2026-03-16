@@ -1,0 +1,6 @@
+@if (strategyComponent(); as brandedComponent) {
+  <ng-container
+    [ngComponentOutlet]="brandedComponent"
+    [ngComponentOutletInputs]="strategyInputs()"
+  />
+}
